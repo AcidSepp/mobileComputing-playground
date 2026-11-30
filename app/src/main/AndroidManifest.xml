@@ -65,7 +65,7 @@
       android:exported="true"
       android:launchMode="singleTop" />
     <activity
-            android:name=".cookies.CookieClickerActivity"
+      android:name=".cookies.CookieClickerActivity"
       android:exported="true"
       android:launchMode="singleInstance" />
     <activity
@@ -80,6 +80,9 @@
       android:exported="true" />
     <activity
       android:name="com.example.mobilecomputingplayground.settings.SettingsActivity"
+      android:exported="true" />
+    <activity
+      android:name="com.example.mobilecomputingplayground.clock.ClockActivity"
       android:exported="true" />
   </application>
 </manifest>

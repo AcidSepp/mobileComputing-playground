@@ -31,11 +31,11 @@ class SettingsActivity : ComponentActivity() {
 }
 
 @Composable
-fun SettingsComposable(settingsViewModel: SettingsViewModel) {
-  val volume by settingsViewModel.volume.collectAsStateWithLifecycle()
+fun SettingsComposable(vm: SettingsViewModel) {
+  val volume by vm.volume.collectAsStateWithLifecycle()
   Slider(
     value = volume,
     modifier = Modifier.padding(10.dp),
-    onValueChange = { settingsViewModel.changeSliderValue(it) }
+    onValueChange = { vm.changeSliderValue(it) }
   )
 }

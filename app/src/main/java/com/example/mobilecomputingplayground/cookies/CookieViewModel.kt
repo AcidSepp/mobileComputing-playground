@@ -20,7 +20,8 @@ import javax.inject.Inject
 class CookieViewModel @Inject constructor(val cookieModel: CookieModel) :
   ViewModel() {
 
-  val userId = MutableStateFlow(1337)
+  val mutableUserId = MutableStateFlow(0)
+  var userId: StateFlow<Int> = mutableUserId
 
   var clicks: StateFlow<Int> = userId.flatMapLatest {
     cookieModel.getUserScoreFlow(it)
@@ -39,6 +40,6 @@ class CookieViewModel @Inject constructor(val cookieModel: CookieModel) :
   }
 
   fun changeUser(newUserId: Int) {
-    userId.value = newUserId
+    mutableUserId.value = newUserId
   }
 }
