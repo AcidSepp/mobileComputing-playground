@@ -84,5 +84,8 @@
     <activity
       android:name="com.example.mobilecomputingplayground.clock.ClockActivity"
       android:exported="true" />
+    <activity
+      android:name="com.example.mobilecomputingplayground.di.A"
+      android:exported="true" />
   </application>
 </manifest>
