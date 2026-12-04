@@ -87,5 +87,8 @@
     <activity
       android:name="com.example.mobilecomputingplayground.di.A"
       android:exported="true" />
+    <activity
+      android:name="com.example.mobilecomputingplayground.room.RoomActivity"
+      android:exported="true" />
   </application>
 </manifest>
