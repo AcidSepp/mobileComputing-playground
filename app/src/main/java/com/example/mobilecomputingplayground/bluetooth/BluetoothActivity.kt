@@ -29,58 +29,18 @@ import androidx.compose.runtime.remember
 import java.util.concurrent.Executors
 
 private var host: BluetoothDevice? = null
-private var hid: BluetoothHidDevice? = null
+  private var hid: BluetoothHidDevice? = null
 
 class BluetoothActivity : ComponentActivity() {
 
 
   private val descriptor = byteArrayOf(
-    0x05,
-    0x01,
-    0x09,
-    0x06,
-    0xA1.toByte(),
-    0x01,
-    0x85.toByte(),
-    0x01,        // Keyboard, Report ID 1
-    0x05,
-    0x07,
-    0x19,
-    0xE0.toByte(),
-    0x29,
-    0xE7.toByte(),
-    0x15,
-    0x00,
-    0x25,
-    0x01,
-    0x75,
-    0x01,
-    0x95.toByte(),
-    0x08,
-    0x81.toByte(),
-    0x02,                     // modifiers
-    0x95.toByte(),
-    0x01,
-    0x75,
-    0x08,
-    0x81.toByte(),
-    0x01,                     // reserved
-    0x95.toByte(),
-    0x06,
-    0x75,
-    0x08,
-    0x15,
-    0x00,
-    0x25,
-    0x65,
-    0x05,
-    0x07,
-    0x19,
-    0x00,
-    0x29,
-    0x65,
-    0x81.toByte(),
-    0x00,                   // 6 keys
+    0x05,0x01, 0x09,0x06, 0xA1.toByte(),0x01, 0x85.toByte(),0x01,        // Keyboard, Report ID 1
+    0x05,0x07, 0x19,0xE0.toByte(), 0x29,0xE7.toByte(), 0x15,0x00, 0x25,0x01,
+    0x75,0x01, 0x95.toByte(),0x08, 0x81.toByte(),0x02,                     // modifiers
+    0x95.toByte(),0x01, 0x75,0x08, 0x81.toByte(),0x01,                     // reserved
+    0x95.toByte(),0x06, 0x75,0x08, 0x15,0x00, 0x25,0x65,
+    0x05,0x07, 0x19,0x00, 0x29,0x65, 0x81.toByte(),0x00,                   // 6 keys
     0xC0.toByte()
   )
 
@@ -123,20 +83,10 @@ class BluetoothActivity : ComponentActivity() {
 
   private val callback = @RequiresApi(Build.VERSION_CODES.P)
   object : BluetoothHidDevice.Callback() {
-    override fun onAppStatusChanged(
-      device: BluetoothDevice?,
-      registered: Boolean,
-    ) {
-      Log.d(
-        "HID",
-        "registered=$registered"
-      )
+    override fun onAppStatusChanged(device: BluetoothDevice?, registered: Boolean) {
+      Log.d("HID", "registered=$registered")
     }
-
-    override fun onConnectionStateChanged(
-      device: BluetoothDevice,
-      state: Int,
-    ) {
+    override fun onConnectionStateChanged(device: BluetoothDevice, state: Int) {
       host = if (state == BluetoothProfile.STATE_CONNECTED) device else null
     }
   }
@@ -179,13 +129,7 @@ class BluetoothActivity : ComponentActivity() {
           proxy: BluetoothProfile?,
         ) {
           hid = proxy as BluetoothHidDevice
-          hid!!.registerApp(
-            sdp,
-            null,
-            null,
-            Executors.newSingleThreadExecutor(),
-            callback
-          )
+          hid!!.registerApp(sdp, null, null, Executors.newSingleThreadExecutor(), callback)
         }
 
         override fun onServiceDisconnected(profile: Int) {
@@ -224,25 +168,8 @@ fun BluetoothContent(devices: MutableState<List<String>>) {
 
     Button(onClick = {
       if (hid != null) {
-        hid?.sendReport(
-          host,
-          1,
-          byteArrayOf(
-            0,
-            0,
-            0x04,
-            0,
-            0,
-            0,
-            0,
-            0
-          )
-        ) // 'a' down
-        hid?.sendReport(
-          host,
-          1,
-          ByteArray(8)
-        )
+        hid?.sendReport(host, 1, byteArrayOf(0, 0, 0x04, 0, 0, 0, 0, 0)) // 'a' down
+        hid?.sendReport(host, 1, ByteArray(8))
       }
     }) {
       Text("Type A!!!")
