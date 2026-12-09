@@ -36,5 +36,8 @@
     <activity
       android:name="com.example.mobilecomputingplayground.cookies.CookieClickerActivity"
       android:exported="true" />
+    <activity
+      android:name="com.example.mobilecomputingplayground.settings.SettingsActivity"
+      android:exported="true" />
   </application>
 </manifest>
