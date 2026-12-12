@@ -40,6 +40,7 @@ fun CookieClickerComponent(clickViewModel: CookieViewModel) {
   val clicks by clickViewModel.clicks.collectAsStateWithLifecycle()
   val user by clickViewModel.userId.collectAsStateWithLifecycle()
 
+
   Row {
     Button(onClick = {
       clickViewModel.changeUser(0)
