@@ -66,6 +66,7 @@ dependencies {
   implementation(libs.gson)
   implementation(libs.hilt)
   implementation(platform(libs.androidx.compose.bom))
+  implementation(libs.android.beacon.library)
 
   ksp(libs.androidx.room3.compiler)
   ksp(libs.hilt.compiler)
