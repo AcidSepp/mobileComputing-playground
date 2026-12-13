@@ -23,7 +23,7 @@ class BeaconActivity : ComponentActivity() {
     enableEdgeToEdge()
     setContent {
       VeryBasicLayout {
-        CookieClickerComponent(viewModel)
+        BeaconComponent(viewModel)
       }
     }
   }
@@ -35,24 +35,21 @@ class BeaconActivity : ComponentActivity() {
 }
 
 @Composable
-fun CookieClickerComponent(viewModel: BeaconViewModel) {
+fun BeaconComponent(viewModel: BeaconViewModel) {
   val data by viewModel.data.collectAsStateWithLifecycle()
+  val buttonText by viewModel.buttonText.collectAsStateWithLifecycle()
+
   VeryBasicLayout {
     Text("Discovered Beacons:")
     data.forEach {
       Text(it)
     }
-
-    Button(onClick = {
-      viewModel.start()
-    }) {
-      Text("Start Discovery!")
-    }
-
-    Button(onClick = {
-      viewModel.stop()
-    }) {
-      Text("Stop Discovery!")
+    Button(
+      onClick = {
+        viewModel.toggle()
+      },
+    ) {
+      Text(buttonText)
     }
   }
 }
