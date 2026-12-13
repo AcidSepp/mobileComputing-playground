@@ -92,5 +92,8 @@
     <activity
       android:name="com.example.mobilecomputingplayground.room.RoomActivity"
       android:exported="true" />
+    <activity
+      android:name="com.example.mobilecomputingplayground.bluetooth.BluetoothLeActivity"
+      android:exported="true" />
   </application>
 </manifest>
