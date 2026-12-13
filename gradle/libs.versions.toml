@@ -16,6 +16,7 @@ ksp = "2.3.10"
 lifecycleRuntimeKtx = "2.11.0"
 room3Runtime = "3.0.3"
 android-beacon-library = "2.22.0"
+beacon-parsers = "1.0"
 
 [libraries]
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
@@ -45,6 +46,7 @@ hilt = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-compiler", version.ref = "hilt" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 android-beacon-library = { module = "org.altbeacon:android-beacon-library", version.ref = "android-beacon-library" }
+beacon-parsers = { module = "com.davidgyoungtech:beacon-parsers", version.ref = "beacon-parsers" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

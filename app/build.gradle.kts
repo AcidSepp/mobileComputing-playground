@@ -67,6 +67,7 @@ dependencies {
   implementation(libs.hilt)
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.android.beacon.library)
+  implementation(libs.beacon.parsers)
 
   ksp(libs.androidx.room3.compiler)
   ksp(libs.hilt.compiler)

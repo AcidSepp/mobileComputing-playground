@@ -8,9 +8,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
+import com.example.mobilecomputingplayground.ui.theme.MobileComputingPlaygroundTheme
 
 @Composable
-fun VeryBasicLayout(veryBasicContent: @Composable () -> Unit) {
+fun VeryBasicLayout(VeryBasicContent: @Composable () -> Unit) {
   Scaffold(
     modifier = Modifier.fillMaxSize()
   ) {
@@ -21,7 +22,9 @@ fun VeryBasicLayout(veryBasicContent: @Composable () -> Unit) {
       verticalArrangement = Center,
       horizontalAlignment = CenterHorizontally
     ) {
-      veryBasicContent()
+      MobileComputingPlaygroundTheme {
+        VeryBasicContent()
+      }
     }
   }
 }
