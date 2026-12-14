@@ -4,13 +4,11 @@ import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -26,10 +24,30 @@ class BeaconActivity : ComponentActivity() {
 
   val viewModel by viewModels<BeaconViewModel>()
 
-  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
+    showBluetoothContent()
+  }
+
+  override fun onRequestPermissionsResult(
+    requestCode: Int,
+    permissions: Array<out String?>,
+    grantResults: IntArray,
+    deviceId: Int,
+  ) {
+    super.onRequestPermissionsResult(
+      requestCode,
+      permissions,
+      grantResults,
+      deviceId
+    )
+    if (requestCode == 123) {
+      showBluetoothContent()
+    }
+  }
+
+  fun showBluetoothContent() {
     if (ActivityCompat.checkSelfPermission(
         this,
         BLUETOOTH_CONNECT
@@ -41,6 +59,31 @@ class BeaconActivity : ComponentActivity() {
         ACCESS_FINE_LOCATION
       ) != PackageManager.PERMISSION_GRANTED
     ) {
+      setContent {
+        VeryBasicLayout {
+          MissingPermissionsComponent()
+        }
+      }
+    } else {
+      setContent {
+        VeryBasicLayout {
+          BeaconComponent(viewModel)
+        }
+      }
+    }
+  }
+
+
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
+  override fun onStop() {
+    super.onStop()
+    viewModel.stop()
+  }
+
+  @Composable
+  fun MissingPermissionsComponent() {
+    Text("Missing Permissions :(")
+    Button(onClick = {
       requestPermissions(
         arrayOf(
           BLUETOOTH_CONNECT,
@@ -49,37 +92,27 @@ class BeaconActivity : ComponentActivity() {
         ),
         123
       )
-    }
-    setContent {
-      VeryBasicLayout {
-        BeaconComponent(viewModel)
-      }
+    }) {
+      Text("Request Permissions!")
     }
   }
 
-  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @Composable
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
-  override fun onStop() {
-    super.onStop()
-    viewModel.stop()
+  fun BeaconComponent(viewModel: BeaconViewModel) {
+    val data by viewModel.data.collectAsStateWithLifecycle()
+    val buttonText by viewModel.buttonText.collectAsStateWithLifecycle()
+    Text("Discovered Beacons:")
+    data.forEach {
+      Text(it)
+    }
+    Button(
+      onClick = {
+        viewModel.toggle()
+      },
+    ) {
+      Text(buttonText)
+    }
   }
-}
 
-@Composable
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
-@RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
-fun BeaconComponent(viewModel: BeaconViewModel) {
-  val data by viewModel.data.collectAsStateWithLifecycle()
-  val buttonText by viewModel.buttonText.collectAsStateWithLifecycle()
-  Text("Discovered Beacons:")
-  data.forEach {
-    Text(it)
-  }
-  Button(
-    onClick = {
-      viewModel.toggle()
-    },
-  ) {
-    Text(buttonText)
-  }
 }

@@ -4,8 +4,6 @@ import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.annotation.SuppressLint
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -46,7 +44,6 @@ class LeViewModel @Inject constructor(val leModel: LeModel) :
     listOf()
   )
 
-  @RequiresApi(Build.VERSION_CODES.P)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun toggle() {
     if (!isRunning.value) {
@@ -56,7 +53,6 @@ class LeViewModel @Inject constructor(val leModel: LeModel) :
     }
   }
 
-  @RequiresApi(Build.VERSION_CODES.P)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun stop() {
     isRunning.value = false
@@ -64,7 +60,6 @@ class LeViewModel @Inject constructor(val leModel: LeModel) :
   }
 
 
-  @RequiresApi(Build.VERSION_CODES.P)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     isRunning.value = true

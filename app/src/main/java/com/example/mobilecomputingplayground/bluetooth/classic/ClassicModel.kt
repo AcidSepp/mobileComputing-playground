@@ -9,8 +9,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +22,6 @@ class ClassicModel @Inject constructor(
   val devices = MutableStateFlow(listOf<BluetoothDevice>())
 
   val receiver = object : BroadcastReceiver() {
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
     override fun onReceive(
       context: Context,
@@ -46,7 +43,6 @@ class ClassicModel @Inject constructor(
     }
   }
 
-  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     val filter = IntentFilter(BluetoothDevice.ACTION_FOUND)

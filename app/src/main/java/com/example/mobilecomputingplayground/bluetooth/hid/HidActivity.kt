@@ -4,13 +4,11 @@ import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -26,10 +24,30 @@ class HidActivity : ComponentActivity() {
 
   val viewModel by viewModels<HidViewModel>()
 
-  @RequiresApi(Build.VERSION_CODES.S)
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
+    showBluetoothContent()
+  }
+
+  override fun onRequestPermissionsResult(
+    requestCode: Int,
+    permissions: Array<out String?>,
+    grantResults: IntArray,
+    deviceId: Int,
+  ) {
+    super.onRequestPermissionsResult(
+      requestCode,
+      permissions,
+      grantResults,
+      deviceId
+    )
+    if (requestCode == 123) {
+      showBluetoothContent()
+    }
+  }
+
+  fun showBluetoothContent() {
     if (ActivityCompat.checkSelfPermission(
         this,
         BLUETOOTH_CONNECT
@@ -41,6 +59,30 @@ class HidActivity : ComponentActivity() {
         ACCESS_FINE_LOCATION
       ) != PackageManager.PERMISSION_GRANTED
     ) {
+      setContent {
+        VeryBasicLayout {
+          MissingPermissionsComponent()
+        }
+      }
+    } else {
+      viewModel.start()
+      setContent {
+        VeryBasicLayout {
+          HidComponent(viewModel)
+        }
+      }
+    }
+  }
+
+  override fun onStop() {
+    super.onStop()
+    viewModel.stop()
+  }
+
+  @Composable
+  fun MissingPermissionsComponent() {
+    Text("Missing Permissions :(")
+    Button(onClick = {
       requestPermissions(
         arrayOf(
           BLUETOOTH_CONNECT,
@@ -49,17 +91,11 @@ class HidActivity : ComponentActivity() {
         ),
         123
       )
-    }
-    viewModel.start()
-    setContent {
-      VeryBasicLayout {
-        HidComponent(viewModel)
-      }
+    }) {
+      Text("Request Permissions!")
     }
   }
-
   @Composable
-  @RequiresApi(Build.VERSION_CODES.P)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun HidComponent(viewModel: HidViewModel) {
     val connected by viewModel.connected.collectAsStateWithLifecycle()

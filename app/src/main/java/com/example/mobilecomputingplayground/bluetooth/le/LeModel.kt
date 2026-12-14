@@ -8,8 +8,6 @@ import android.bluetooth.le.BluetoothLeScanner
 import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanResult
 import android.content.Context
-import android.os.Build
-import androidx.annotation.RequiresApi
 import androidx.annotation.RequiresPermission
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,12 +20,10 @@ class LeModel @Inject constructor(
 
   val devices = MutableStateFlow(listOf<BluetoothDevice>())
 
-  @RequiresApi(Build.VERSION_CODES.P)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   private val callback = object : ScanCallback() {
 
-    @RequiresApi(Build.VERSION_CODES.P)
-    @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+    @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
     override fun onScanResult(
       callbackType: Int,
       result: ScanResult?,
@@ -44,13 +40,11 @@ class LeModel @Inject constructor(
     }
   }
 
-  @RequiresApi(Build.VERSION_CODES.P)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     bluetoothLeScanner.startScan(callback)
   }
 
-  @RequiresApi(Build.VERSION_CODES.P)
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun stop() {
     bluetoothLeScanner.stopScan(callback)
