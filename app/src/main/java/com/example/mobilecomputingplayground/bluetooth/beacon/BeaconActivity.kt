@@ -38,18 +38,15 @@ class BeaconActivity : ComponentActivity() {
 fun BeaconComponent(viewModel: BeaconViewModel) {
   val data by viewModel.data.collectAsStateWithLifecycle()
   val buttonText by viewModel.buttonText.collectAsStateWithLifecycle()
-
-  VeryBasicLayout {
-    Text("Discovered Beacons:")
-    data.forEach {
-      Text(it)
-    }
-    Button(
-      onClick = {
-        viewModel.toggle()
-      },
-    ) {
-      Text(buttonText)
-    }
+  Text("Discovered Beacons:")
+  data.forEach {
+    Text(it)
+  }
+  Button(
+    onClick = {
+      viewModel.toggle()
+    },
+  ) {
+    Text(buttonText)
   }
 }

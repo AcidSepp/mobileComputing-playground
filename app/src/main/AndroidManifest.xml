@@ -39,14 +39,6 @@
       </intent-filter>
     </activity>
     <activity
-      android:name=".BluetoothActivity"
-      android:exported="true"
-      android:parentActivityName=".MainActivity">
-      <intent-filter>
-        <category android:name="android.intent.category.LAUNCHER" />
-      </intent-filter>
-    </activity>
-    <activity
       android:name=".ChildActivity"
       android:exported="true"
       android:parentActivityName=".MainActivity">
@@ -77,34 +69,34 @@
       android:exported="true"
       android:launchMode="singleInstance" />
     <activity
-      android:name="com.example.mobilecomputingplayground.VeryBasicActivity"
+      android:name=".VeryBasicActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.threading.ComputationActivity"
+      android:name=".threading.ComputationActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.settings.SettingsActivity"
+      android:name=".settings.SettingsActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.clock.ClockActivity"
+      android:name=".clock.ClockActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.di.A"
+      android:name=".di.A"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.room.RoomActivity"
+      android:name=".room.RoomActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.bluetooth.BluetoothLeActivity"
+      android:name=".bluetooth.BluetoothLeActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.bluetooth.BluetoothBeaconActivity"
+      android:name=".bluetooth.beacon.BeaconActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.bluetooth.beacon.BeaconActivity"
+      android:name=".bluetooth.hid.HidActivity"
       android:exported="true" />
     <activity
-      android:name="com.example.mobilecomputingplayground.bluetooth.hid.HidActivity"
+      android:name=".bluetooth.classic.ClassicActivity"
       android:exported="true" />
   </application>
 </manifest>

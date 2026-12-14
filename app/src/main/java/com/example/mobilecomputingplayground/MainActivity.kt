@@ -123,15 +123,6 @@ class MainActivity : ComponentActivity() {
                      }) {
                 Text("Open Pokemon Activity")
               }
-              Button({
-                       val myIntent = Intent(
-                         this@MainActivity,
-                         BluetoothActivity::class.java
-                       )
-                       this@MainActivity.startActivity(myIntent)
-                     }) {
-                Text("Open Blue Activity")
-              }
 
               Button({
                        val myIntent = Intent()
