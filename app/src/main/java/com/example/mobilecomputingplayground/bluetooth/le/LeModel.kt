@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import javax.inject.Inject
 
 class LeModel @Inject constructor(
-  val bluetoothLeScanner: BluetoothLeScanner,
+  val scanner: BluetoothLeScanner,
   @ApplicationContext val context: Context,
 ) {
 
@@ -28,11 +28,9 @@ class LeModel @Inject constructor(
       callbackType: Int,
       result: ScanResult?,
     ) {
-      if (result != null) {
-        val device: BluetoothDevice = result.device!!
-
-        if (device.name != null && !devices.value.contains(device)) {
-          val newList = mutableListOf(device)
+      if (result?.device != null) {
+        if (result.device.name != null && !devices.value.contains(result.device)) {
+          val newList = mutableListOf(result.device)
           newList.addAll(devices.value)
           devices.value = newList
         }
@@ -42,12 +40,12 @@ class LeModel @Inject constructor(
 
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
-    bluetoothLeScanner.startScan(callback)
+    scanner.startScan(callback)
   }
 
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun stop() {
-    bluetoothLeScanner.stopScan(callback)
+    scanner.stopScan(callback)
   }
 
 }

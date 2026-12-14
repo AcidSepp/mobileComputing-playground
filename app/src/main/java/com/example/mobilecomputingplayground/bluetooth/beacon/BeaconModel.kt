@@ -16,22 +16,18 @@ class BeaconModel @Inject constructor(val beaconManager: BeaconManager) {
 
   val dataBuffer = TimeoutMap<Beacon>()
 
+  private val region = BeaconRegion(
+    "wildcard iBeacon",
+    IBeaconParser(),
+    null,
+    null,
+    null
+  )
+
   val dataFlow =
     beaconManager.getRegionViewModel(region).rangedBeacons.asFlow().map {
       dataBuffer.refresh(it)
       dataBuffer.map.keys.toList()
-    }
-
-  private val region: BeaconRegion
-    get() {
-      val region = BeaconRegion(
-        "wildcard iBeacon",
-        IBeaconParser(),
-        null,
-        null,
-        null
-      )
-      return region
     }
 
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])

@@ -27,17 +27,15 @@ class ClassicModel @Inject constructor(
       context: Context,
       intent: Intent,
     ) {
-      when (intent.action) {
-        BluetoothDevice.ACTION_FOUND -> {
-          val device = intent.getParcelableExtra(
-            BluetoothDevice.EXTRA_DEVICE,
-            BluetoothDevice::class.java
-          )
-          if (device?.name != null) {
-            val mutableSet = devices.value.toMutableSet()
-            mutableSet.add(device)
-            devices.value = mutableSet.toList()
-          }
+      if (intent.action == BluetoothDevice.ACTION_FOUND) {
+        val device = intent.getParcelableExtra(
+          BluetoothDevice.EXTRA_DEVICE,
+          BluetoothDevice::class.java
+        )
+        if (device?.name != null) {
+          val mutableSet = devices.value.toMutableSet()
+          mutableSet.add(device)
+          devices.value = mutableSet.toList()
         }
       }
     }
