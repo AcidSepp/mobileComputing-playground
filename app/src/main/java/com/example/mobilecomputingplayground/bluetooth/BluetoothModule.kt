@@ -2,6 +2,7 @@ package com.example.mobilecomputingplayground.bluetooth
 
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
+import android.bluetooth.le.BluetoothLeScanner
 import android.content.Context
 import com.davidgyoungtech.beaconparsers.IBeaconParser
 import dagger.Module
@@ -15,6 +16,11 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 class BluetoothModule {
+
+  @Provides
+  fun provideBluetoothLeScanner(bluetoothAdapter: BluetoothAdapter): BluetoothLeScanner {
+    return bluetoothAdapter.bluetoothLeScanner!!
+  }
 
   @Provides
   fun provideBluetoothAdapter(@ApplicationContext context: Context): BluetoothAdapter {

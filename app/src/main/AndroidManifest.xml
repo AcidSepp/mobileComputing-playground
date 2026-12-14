@@ -98,5 +98,8 @@
     <activity
       android:name=".bluetooth.classic.ClassicActivity"
       android:exported="true" />
+    <activity
+      android:name=".bluetooth.le.LeActivity"
+      android:exported="true" />
   </application>
 </manifest>

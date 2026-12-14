@@ -26,6 +26,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.core.net.toUri
+import com.example.mobilecomputingplayground.bluetooth.beacon.BeaconActivity
+import com.example.mobilecomputingplayground.bluetooth.classic.ClassicActivity
+import com.example.mobilecomputingplayground.bluetooth.hid.HidActivity
+import com.example.mobilecomputingplayground.bluetooth.le.LeActivity
 import com.example.mobilecomputingplayground.cookies.CookieClickerActivity
 import com.example.mobilecomputingplayground.sensors.SensorActivity
 import com.example.mobilecomputingplayground.settings.SettingsActivity
@@ -85,8 +89,8 @@ class MainActivity : ComponentActivity() {
           content = {
             Column(
               modifier = Modifier
-                  .padding(it)
-                  .fillMaxSize(),
+                .padding(it)
+                .fillMaxSize(),
               verticalArrangement = Arrangement.Center,
               horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -157,8 +161,8 @@ class MainActivity : ComponentActivity() {
 
               Button({
                        val myIntent = Intent(
-                           this@MainActivity,
-                           CookieClickerActivity::class.java
+                         this@MainActivity,
+                         CookieClickerActivity::class.java
                        )
                        this@MainActivity.startActivity(myIntent)
                      }) {
@@ -173,6 +177,46 @@ class MainActivity : ComponentActivity() {
                        this@MainActivity.startActivity(myIntent)
                      }) {
                 Text("Open Settings Activity")
+              }
+
+              Button({
+                       val myIntent = Intent(
+                         this@MainActivity,
+                         BeaconActivity::class.java
+                       )
+                       this@MainActivity.startActivity(myIntent)
+                     }) {
+                Text("Open Bluetooth Beacon Activity")
+              }
+
+              Button({
+                       val myIntent = Intent(
+                         this@MainActivity,
+                         LeActivity::class.java
+                       )
+                       this@MainActivity.startActivity(myIntent)
+                     }) {
+                Text("Open Bluetooth Le Activity")
+              }
+
+              Button({
+                       val myIntent = Intent(
+                         this@MainActivity,
+                         ClassicActivity::class.java
+                       )
+                       this@MainActivity.startActivity(myIntent)
+                     }) {
+                Text("Open Bluetooth Classic Activity")
+              }
+
+              Button({
+                       val myIntent = Intent(
+                         this@MainActivity,
+                         HidActivity::class.java
+                       )
+                       this@MainActivity.startActivity(myIntent)
+                     }) {
+                Text("Open Bluetooth HID Activity")
               }
             }
           })
