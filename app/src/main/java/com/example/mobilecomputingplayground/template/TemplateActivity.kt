@@ -23,19 +23,17 @@ class TemplateActivity : ComponentActivity() {
     enableEdgeToEdge()
     setContent {
       VeryBasicLayout {
-        CookieClickerComponent(viewModel)
+        TemplateComponent(viewModel)
       }
     }
   }
-}
 
-@Composable
-fun CookieClickerComponent(clickViewModel: TemplateViewModel) {
-  val data by clickViewModel.data.collectAsStateWithLifecycle()
-  VeryBasicLayout {
+  @Composable
+  fun TemplateComponent(viewModel: TemplateViewModel) {
+    val data by viewModel.data.collectAsStateWithLifecycle()
     Text(data)
     Button(onClick = {
-      clickViewModel.update("Updated!")
+      viewModel.update("Updated!")
     }) {
       Text("Update!")
     }

@@ -1,5 +1,7 @@
-package com.example.mobilecomputingplayground.bluetooth.beacon
+package com.example.mobilecomputingplayground.bluetooth
 
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothManager
 import android.content.Context
 import com.davidgyoungtech.beaconparsers.IBeaconParser
 import dagger.Module
@@ -12,7 +14,15 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-class BeaconModule {
+class BluetoothModule {
+
+  @Provides
+  fun provideBluetoothAdapter(@ApplicationContext context: Context): BluetoothAdapter {
+    val systemService = context.getSystemService(
+      BluetoothManager::class.java
+    )!!
+    return systemService.adapter!!
+  }
 
   @Provides
   @Singleton
@@ -21,4 +31,5 @@ class BeaconModule {
     beaconManager.beaconParsers.add(IBeaconParser())
     return beaconManager
   }
+
 }

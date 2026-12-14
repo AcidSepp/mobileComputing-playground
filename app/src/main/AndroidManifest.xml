@@ -103,5 +103,8 @@
     <activity
       android:name="com.example.mobilecomputingplayground.bluetooth.beacon.BeaconActivity"
       android:exported="true" />
+    <activity
+      android:name="com.example.mobilecomputingplayground.bluetooth.hid.HidActivity"
+      android:exported="true" />
   </application>
 </manifest>
