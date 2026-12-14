@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.classic
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.annotation.SuppressLint
@@ -45,8 +46,8 @@ class ClassicViewModel @Inject constructor(val classicModel: ClassicModel) :
     listOf()
   )
 
-  @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun toggle() {
     if (!isRunning.value) {
       start()
@@ -55,16 +56,16 @@ class ClassicViewModel @Inject constructor(val classicModel: ClassicModel) :
     }
   }
 
-  @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun stop() {
     isRunning.value = false
     classicModel.stop()
   }
 
 
-  @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     isRunning.value = true
     classicModel.start()

@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.hid
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.content.pm.PackageManager
@@ -35,12 +36,16 @@ class HidActivity : ComponentActivity() {
       ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
         this,
         BLUETOOTH_SCAN
+      ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
+        this,
+        ACCESS_FINE_LOCATION
       ) != PackageManager.PERMISSION_GRANTED
     ) {
       requestPermissions(
         arrayOf(
           BLUETOOTH_CONNECT,
           BLUETOOTH_SCAN,
+          ACCESS_FINE_LOCATION,
         ),
         123
       )
@@ -55,7 +60,7 @@ class HidActivity : ComponentActivity() {
 
   @Composable
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun HidComponent(viewModel: HidViewModel) {
     val connected by viewModel.connected.collectAsStateWithLifecycle()
 

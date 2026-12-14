@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.hid
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.bluetooth.BluetoothAdapter
@@ -66,7 +67,7 @@ class HidModel @Inject constructor(
 
   private val profileListener = object : BluetoothProfile.ServiceListener {
     @RequiresApi(Build.VERSION_CODES.P)
-    @RequiresPermission(BLUETOOTH_CONNECT)
+    @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
     override fun onServiceConnected(
       profile: Int,
       proxy: BluetoothProfile?,
@@ -87,7 +88,7 @@ class HidModel @Inject constructor(
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(BLUETOOTH_CONNECT)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     bluetoothAdapter.getProfileProxy(
       context,
@@ -97,7 +98,7 @@ class HidModel @Inject constructor(
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(BLUETOOTH_CONNECT)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun typeA() {
     if (hid.value != null) {
       hid.value!!.sendReport(
@@ -115,7 +116,8 @@ class HidModel @Inject constructor(
     }
   }
 
-  @RequiresPermission(BLUETOOTH_SCAN)
+  @RequiresApi(Build.VERSION_CODES.P)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun makeDiscoverable() {
     context.startActivity(
       Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE).putExtra(

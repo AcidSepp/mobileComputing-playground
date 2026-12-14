@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.le
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.annotation.SuppressLint
@@ -46,7 +47,7 @@ class LeViewModel @Inject constructor(val leModel: LeModel) :
   )
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun toggle() {
     if (!isRunning.value) {
       start()
@@ -56,7 +57,7 @@ class LeViewModel @Inject constructor(val leModel: LeModel) :
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun stop() {
     isRunning.value = false
     leModel.stop()
@@ -64,7 +65,7 @@ class LeViewModel @Inject constructor(val leModel: LeModel) :
 
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     isRunning.value = true
     leModel.start()

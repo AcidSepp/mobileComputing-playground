@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.classic
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.bluetooth.BluetoothAdapter
@@ -23,8 +24,8 @@ class ClassicModel @Inject constructor(
   val devices = MutableStateFlow(listOf<BluetoothDevice>())
 
   val receiver = object : BroadcastReceiver() {
-    @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
     override fun onReceive(
       context: Context,
       intent: Intent,
@@ -45,8 +46,8 @@ class ClassicModel @Inject constructor(
     }
   }
 
-  @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     val filter = IntentFilter(BluetoothDevice.ACTION_FOUND)
     context.registerReceiver(

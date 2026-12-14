@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.classic
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.content.pm.PackageManager
@@ -25,7 +26,7 @@ class ClassicActivity : ComponentActivity() {
 
   val viewModel by viewModels<ClassicViewModel>()
 
-  @RequiresApi(Build.VERSION_CODES.S)
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
@@ -35,12 +36,16 @@ class ClassicActivity : ComponentActivity() {
       ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
         this,
         BLUETOOTH_SCAN
+      ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
+        this,
+        ACCESS_FINE_LOCATION
       ) != PackageManager.PERMISSION_GRANTED
     ) {
       requestPermissions(
         arrayOf(
           BLUETOOTH_CONNECT,
           BLUETOOTH_SCAN,
+          ACCESS_FINE_LOCATION,
         ),
         123
       )
@@ -52,16 +57,16 @@ class ClassicActivity : ComponentActivity() {
     }
   }
 
-  @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   override fun onStop() {
     super.onStop()
     viewModel.stop()
   }
 
   @Composable
-  @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun ClassicComponent(viewModel: ClassicViewModel) {
     val discoveredDevices by viewModel.discoveredDevices.collectAsStateWithLifecycle()
     val buttonText by viewModel.buttonText.collectAsStateWithLifecycle()

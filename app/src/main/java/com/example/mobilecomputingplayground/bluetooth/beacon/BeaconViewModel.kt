@@ -1,5 +1,11 @@
 package com.example.mobilecomputingplayground.bluetooth.beacon
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
+import android.Manifest.permission.BLUETOOTH_CONNECT
+import android.Manifest.permission.BLUETOOTH_SCAN
+import android.os.Build
+import androidx.annotation.RequiresApi
+import androidx.annotation.RequiresPermission
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -38,6 +44,8 @@ class BeaconViewModel @Inject constructor(private val beaconModel: BeaconModel) 
     listOf()
   )
 
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun toggle() {
     if (!isRunning.value) {
       start()
@@ -46,11 +54,15 @@ class BeaconViewModel @Inject constructor(private val beaconModel: BeaconModel) 
     }
   }
 
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun stop() {
       isRunning.value = false
       beaconModel.stop()
   }
 
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
       isRunning.value = true
       beaconModel.start()

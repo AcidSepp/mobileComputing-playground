@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.le
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.bluetooth.BluetoothDevice
@@ -22,7 +23,7 @@ class LeModel @Inject constructor(
   val devices = MutableStateFlow(listOf<BluetoothDevice>())
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   private val callback = object : ScanCallback() {
 
     @RequiresApi(Build.VERSION_CODES.P)
@@ -44,13 +45,13 @@ class LeModel @Inject constructor(
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() {
     bluetoothLeScanner.startScan(callback)
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun stop() {
     bluetoothLeScanner.stopScan(callback)
   }

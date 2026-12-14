@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.le
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.content.pm.PackageManager
@@ -35,12 +36,16 @@ class LeActivity : ComponentActivity() {
       ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
         this,
         BLUETOOTH_SCAN
+      ) != PackageManager.PERMISSION_GRANTED || ActivityCompat.checkSelfPermission(
+        this,
+        ACCESS_FINE_LOCATION
       ) != PackageManager.PERMISSION_GRANTED
     ) {
       requestPermissions(
         arrayOf(
           BLUETOOTH_CONNECT,
           BLUETOOTH_SCAN,
+          ACCESS_FINE_LOCATION,
         ),
         123
       )
@@ -53,7 +58,7 @@ class LeActivity : ComponentActivity() {
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   override fun onStop() {
     super.onStop()
     viewModel.stop()
@@ -61,7 +66,7 @@ class LeActivity : ComponentActivity() {
 
   @Composable
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN])
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun LeComponent(viewModel: LeViewModel) {
     val discoveredDevices by viewModel.discoveredDevices.collectAsStateWithLifecycle()
     val buttonText by viewModel.buttonText.collectAsStateWithLifecycle()

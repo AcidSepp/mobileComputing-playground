@@ -87,9 +87,6 @@
       android:name=".room.RoomActivity"
       android:exported="true" />
     <activity
-      android:name=".bluetooth.BluetoothLeActivity"
-      android:exported="true" />
-    <activity
       android:name=".bluetooth.beacon.BeaconActivity"
       android:exported="true" />
     <activity

@@ -1,5 +1,6 @@
 package com.example.mobilecomputingplayground.bluetooth.hid
 
+import android.Manifest.permission.ACCESS_FINE_LOCATION
 import android.Manifest.permission.BLUETOOTH_CONNECT
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.os.Build
@@ -25,19 +26,19 @@ class HidViewModel @Inject constructor(val hidModel: HidModel) : ViewModel() {
   )
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(BLUETOOTH_CONNECT)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun typeA() = viewModelScope.launch(Dispatchers.IO) {
     hidModel.typeA()
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(BLUETOOTH_CONNECT)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun start() = viewModelScope.launch(Dispatchers.IO) {
     hidModel.start()
   }
 
   @RequiresApi(Build.VERSION_CODES.P)
-  @RequiresPermission(BLUETOOTH_SCAN)
+  @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun makeDiscoverable() = viewModelScope.launch(Dispatchers.IO) {
     hidModel.makeDiscoverable()
   }
