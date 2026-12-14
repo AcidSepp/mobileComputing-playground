@@ -80,13 +80,17 @@ class HidModel @Inject constructor(
   }
 
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
-  fun typeA() {
+  fun click() {
     if (hid.value != null) {
+      val pressedButtons = PRESS_LFTT_MOUSE
+      val mouseX = 0.toByte()
+      val mouseY = 0.toByte()
+
       hid.value!!.sendReport(
         host.value,
         1,
         // @formatter:off
-        byteArrayOf(0, 0, 0x04, 0, 0, 0, 0, 0)
+        byteArrayOf(pressedButtons, mouseX, mouseY)
         // @formatter:on
       )
       hid.value!!.sendReport(
@@ -109,22 +113,21 @@ class HidModel @Inject constructor(
   }
 
   companion object {
-    // @formatter:off
-    val DESCRIPTOR = byteArrayOf(
-      0x05,0x01, 0x09,0x06, 0xA1.toByte(),0x01, 0x85.toByte(),0x01,        // Keyboard, Report ID 1
-      0x05,0x07, 0x19,0xE0.toByte(), 0x29,0xE7.toByte(), 0x15,0x00, 0x25,0x01,
-      0x75,0x01, 0x95.toByte(),0x08, 0x81.toByte(),0x02,                     // modifiers
-      0x95.toByte(),0x01, 0x75,0x08, 0x81.toByte(),0x01,                     // reserved
-      0x95.toByte(),0x06, 0x75,0x08, 0x15,0x00, 0x25,0x65,
-      0x05,0x07, 0x19,0x00, 0x29,0x65, 0x81.toByte(),0x00,                   // 6 keys
-      0xC0.toByte()
-    )
-    // @formatter:on
+    val PRESS_LFTT_MOUSE = 0b01.toByte()
+    val PRESS_LEFT_MOUSE = 0b10.toByte()
+    val PRESS_MIDDLE_MOUSE = 0b100.toByte()
+
+    // see https://bytescope.dev/en/hid-inspector/
+    val DESCRIPTOR =
+      "05 01 09 02 a1 01 09 01 a1 00 05 09 19 01 29 03 15 00 25 01 95 03 75 01 81 02 95 01 75 05 81 01 05 01 09 30 09 31 15 81 25 7f 75 08 95 02 81 06 c0 c0".split(" ")
+        .map {
+          it.hexToInt().toByte()
+        }.toByteArray()
     private val SDP = BluetoothHidDeviceAppSdpSettings(
       "My Keyboard",
       "Android HID",
       "Me",
-      BluetoothHidDevice.SUBCLASS1_KEYBOARD,
+      BluetoothHidDevice.SUBCLASS1_MOUSE,
       DESCRIPTOR
     )
   }

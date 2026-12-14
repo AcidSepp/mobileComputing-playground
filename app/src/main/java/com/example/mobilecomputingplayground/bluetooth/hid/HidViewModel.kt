@@ -23,7 +23,7 @@ class HidViewModel @Inject constructor(val hidModel: HidModel) : ViewModel() {
 
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
   fun typeA() {
-    hidModel.typeA()
+    hidModel.click()
   }
 
   @RequiresPermission(allOf = [BLUETOOTH_CONNECT, BLUETOOTH_SCAN, ACCESS_FINE_LOCATION])
