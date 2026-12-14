@@ -30,17 +30,11 @@ class BeaconModel @Inject constructor(val beaconManager: BeaconManager) {
       return region
     }
 
-  suspend fun start() {
+  fun start() {
     beaconManager.startRangingBeacons(region)
   }
 
-  suspend fun stop() {
+  fun stop() {
     beaconManager.stopRangingBeacons(region)
   }
-
-  data class BeaconInfo(
-    val bluetoothId: String,
-    val bluetoothName: String,
-    val bluetoothDistance: Double,
-  )
 }
