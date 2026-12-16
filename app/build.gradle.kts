@@ -16,7 +16,7 @@ configure<ApplicationExtension> {
 
   defaultConfig {
     applicationId = "com.example.mobilecomputingplayground"
-    minSdk = 24
+    minSdk = 33
     targetSdk = 37
     versionCode = 1
     versionName = "1.0"
@@ -66,6 +66,8 @@ dependencies {
   implementation(libs.gson)
   implementation(libs.hilt)
   implementation(platform(libs.androidx.compose.bom))
+  implementation(libs.android.beacon.library)
+  implementation(libs.beacon.parsers)
 
   ksp(libs.androidx.room3.compiler)
   ksp(libs.hilt.compiler)
